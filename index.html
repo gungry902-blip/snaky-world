@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff0f6">
+<title>♡ SNAKY WORLD ♡</title>
+
+<style>
+:root{--ink:#654b65;--pink:#eb83b2;--line:#e9bfd5}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,"Apple SD Gothic Neo",sans-serif;color:var(--ink)}
+body{min-height:100vh;background:radial-gradient(#fff 1.4px,transparent 1.5px) 0 0/18px 18px,linear-gradient(135deg,#fff0f6,#eaf7ff)}
+button,input{font:inherit}
+button{border:1px solid #e7bfd3;border-radius:13px;padding:10px 14px;background:linear-gradient(#fff,#ffeaf3);color:#765875;font-weight:800;box-shadow:0 3px 0 #e9ccdc;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #e9ccdc}
+button:focus-visible,input:focus-visible{outline:3px solid #e98db8;outline-offset:2px}
+.wrap{width:min(1100px,100%);margin:auto;padding:16px 14px 25px}
+header{text-align:center;margin:2px 0 16px}
+.logo{font-size:clamp(30px,5vw,48px);font-weight:1000;letter-spacing:3px;color:#eb83b2;text-shadow:0 2px #fff,2px 5px #c6e9f7,3px 7px #dba8c8}
+.subtitle{font-size:10px;letter-spacing:3px;color:#a58ca4;margin-top:9px;font-weight:800}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+.panel{background:#fffdfced;border:2px solid var(--line);border-radius:20px;padding:15px;box-shadow:0 6px 0 #ead3df,0 12px 22px #c5a9c333}
+.game-head{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.stats{display:flex;gap:7px;flex-wrap:wrap}
+.pill{background:#fff0f6;border:1px solid #f0c9dc;border-radius:30px;padding:8px 11px;font-size:12px;font-weight:800}
+.pill b{color:#df75a4}
+.board-shell{padding:7px;border-radius:16px;background:linear-gradient(145deg,#fff,#dceff8);box-shadow:inset 0 2px 5px #bad8e6,0 3px 0 #c9e1ec}
+#game{display:block;width:100%;height:auto;aspect-ratio:5/4;border-radius:10px;touch-action:none}
+.below{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.muted{font-size:11px;color:#a18da3;line-height:1.5}
+.side{display:flex;flex-direction:column;gap:14px}
+h2{font-size:15px;margin:0 0 12px;color:#946d91}
+.rank-list{padding:0;margin:0;list-style:none}
+.rank-list li{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px dashed #ead5e0;font-size:12px}
+.rank-num{display:inline-block;width:24px;color:#e47eaa;font-weight:900}
+.rank-status{font-size:10px;color:#a18da3;margin:8px 0}
+.touch-controls{display:none;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,47px);gap:6px;justify-content:center;margin:13px auto 2px;touch-action:none}
+.touch-controls button{padding:0;font-size:19px}
+.touch-controls .up{grid-column:2;grid-row:1}.touch-controls .left{grid-column:1;grid-row:2}.touch-controls .down{grid-column:2;grid-row:2}.touch-controls .right{grid-column:3;grid-row:2}
+.overlay{position:fixed;inset:0;background:#59445e99;display:flex;align-items:center;justify-content:center;padding:12px;z-index:50;backdrop-filter:blur(5px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal{width:min(570px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;padding:20px;background:linear-gradient(145deg,#fff,#fff0f6);border:3px solid #f0c3d8;border-radius:23px;text-align:center;box-shadow:0 9px 0 #d9b8cb,0 20px 40px #543e5c55;margin:auto}
+.modal h2{font-size:22px;color:#e77eaa;margin:0 0 5px}
+.modal-intro{font-size:12px;color:#a18da3;margin:0 0 13px}
+.custom-grid{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:13px;text-align:left;align-items:center}
+.custom-controls{display:grid;gap:12px;min-width:0}
+.field{display:grid;gap:7px;font-size:12px;font-weight:900;min-width:0}
+.field input{display:block;width:100%;min-height:43px;padding:10px 12px;border:1px solid #e7c9da;border-radius:10px;background:white;color:#654b65;font-size:16px}
+.colors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.swatch{display:block;width:100%;height:34px;border:2px solid white;border-radius:10px;outline:1px solid #dfcbd8;cursor:pointer;box-shadow:none;padding:0;min-width:0}
+.swatch.active{outline:3px solid #e985b3;transform:scale(1.04)}
+.pattern-row{display:flex;gap:6px;flex-wrap:wrap}
+.pattern-row button{font-size:11px;padding:8px 9px;box-shadow:0 2px 0 #e9ccdc}
+.pattern-row button.active{background:#fbd7e7;outline:2px solid #e99abe}
+.preview-box{background:linear-gradient(145deg,#fff,#eaf7ff);border:1px solid #e7ccdc;border-radius:17px;padding:8px;box-shadow:inset 0 2px 4px #cdb7c955;min-width:0}
+.preview-label{text-align:center;font-size:10px;letter-spacing:1px;color:#a58ca4;font-weight:900;margin:2px 0 6px}
+#preview{display:block;width:100%;height:auto;aspect-ratio:1.25}
+.preview-caption{text-align:center;font-size:10px;color:#9c829b;margin-top:4px}
+.start-actions{display:flex;justify-content:center;margin-top:15px}
+.start-actions button{width:min(260px,100%);min-height:48px;font-size:14px}
+.hidden{display:none!important}
+.foot{text-align:center;color:#b09bb0;font-size:10px;margin-top:19px}
+@media(max-width:800px){.wrap{max-width:650px;padding:12px 10px 22px}.layout{grid-template-columns:1fr}.side{display:block}.touch-controls{display:grid}.desktop-help{display:none}}
+@media(max-width:520px){
+ .wrap{padding:9px 8px 18px}.logo{font-size:32px}.game-panel{padding:9px}.panel{border-radius:17px;padding:12px}
+ .pill{padding:7px 9px;font-size:11px}.game-head>button{font-size:11px;padding:9px}.board-shell{padding:4px}
+ .below{justify-content:center}.below .muted{width:100%;text-align:center}
+ .overlay{align-items:flex-start;padding:8px;padding-top:max(8px,env(safe-area-inset-top))}
+ .modal{width:100%;max-height:calc(100dvh - 16px);padding:15px 13px;border-radius:19px}
+ .modal h2{font-size:20px}.modal-intro{margin-bottom:10px}
+ .custom-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .custom-controls{gap:11px}
+ .field input{min-height:44px}
+ .colors{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+ .swatch{height:30px}
+ .pattern-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ .pattern-row button{padding:9px 2px;font-size:10px;white-space:nowrap}
+ .preview-box{width:100%;max-width:280px;margin:0 auto}
+ #preview{max-height:150px}
+ .start-actions{position:sticky;bottom:0;padding:8px 0 2px;background:linear-gradient(transparent,#fff0f6 25%)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">♡ SNAKY WORLD ♡</div><div class="subtitle">YOUR LITTLE RETRO GAME ROOM</div></header>
+<div class="layout">
+<main class="panel game-panel">
+<div class="game-head"><div class="stats"><span class="pill">SCORE <b id="score">0</b></span><span class="pill">LIFE <b id="life">♥ ♥ ♥</b></span><span class="pill">PLAYER <b id="playerLabel">GUEST</b></span></div><button id="customizeBtn">MY SNAKY ♡</button></div>
+<div class="board-shell"><canvas id="game" width="600" height="480" aria-label="Snake game"></canvas></div>
+<div class="below"><span class="muted desktop-help">방향키 또는 WASD · 스페이스바 일시정지</span><span class="muted">모바일은 아래 방향키로 조작해!</span><button id="pauseBtn">PAUSE Ⅱ</button></div>
+<div class="touch-controls"><button class="up" data-dir="up">▲</button><button class="left" data-dir="left">◀</button><button class="down" data-dir="down">▼</button><button class="right" data-dir="right">▶</button></div>
+</main>
+<aside class="side"><section class="panel"><h2>🏆 WORLD RANKING</h2><ol class="rank-list" id="ranking"><li>랭킹 불러오는 중...</li></ol><p class="rank-status" id="rankStatus">온라인 랭킹 연결 준비 중</p><button id="refreshBtn">랭킹 새로고침 ↻</button></section></aside>
+</div><div class="foot">MADE WITH ♡ · SNAKY WORLD</div>
+</div>
+
+<div class="overlay" id="welcome">
+ <div class="modal">
+  <h2>WELCOME TO SNAKY WORLD ♡</h2>
+  <p class="modal-intro">닉네임과 나만의 뱀을 꾸미고 게임을 시작해!</p>
+  <div class="custom-grid">
+   <div class="custom-controls">
+    <label class="field">닉네임<input id="nickname" maxlength="12" value="GUEST" placeholder="닉네임 (2~12자)" autocomplete="nickname"></label>
+    <div class="field">뱀 컬러<div class="colors" id="colors">
+      <button type="button" class="swatch active" aria-label="Mint" title="Mint" data-color="0" style="background:#8bd8c7"></button>
+      <button type="button" class="swatch" aria-label="Pink" title="Pink" data-color="1" style="background:#f29abd"></button>
+      <button type="button" class="swatch" aria-label="Lavender" title="Lavender" data-color="2" style="background:#b8a5e8"></button>
+      <button type="button" class="swatch" aria-label="Sky" title="Sky" data-color="3" style="background:#82c9ed"></button>
+      <button type="button" class="swatch" aria-label="Butter" title="Butter" data-color="4" style="background:#f1d47d"></button>
+      <button type="button" class="swatch" aria-label="Silver" title="Silver" data-color="5" style="background:#aeb8c8"></button>
+      <button type="button" class="swatch" aria-label="Olive" title="Olive" data-color="6" style="background:#a9b77c"></button>
+      <button type="button" class="swatch" aria-label="Coral" title="Coral" data-color="7" style="background:#f28c78"></button>
+     </div></div>
+    <div class="field">패턴<div class="pattern-row" id="patterns">
+      <button type="button" class="active" data-pattern="Plain">Plain</button>
+      <button type="button" data-pattern="Dot">Dot</button>
+      <button type="button" data-pattern="Stripe">Stripe</button>
+      <button type="button" data-pattern="Flower">Flower</button>
+      <button type="button" data-pattern="Star">Star</button>
+     </div></div>
+   </div>
+   <div class="preview-box"><div class="preview-label">MY SNAKY PREVIEW</div><canvas id="preview" width="300" height="220"></canvas><div class="preview-caption" id="previewCaption">MINT · PLAIN</div></div>
+  </div>
+  <div class="start-actions"><button id="enterBtn" type="button">ENTER MY ROOM ✦</button></div>
+ </div>
+</div>
+<div class="overlay hidden" id="gameOver"><div class="modal"><h2>GAME OVER ♡</h2><p id="finalScore">SCORE 0</p><p id="saveStatus">점수를 저장하고 있어...</p><button id="againBtn">PLAY AGAIN</button></div></div>
+
+<script>
+"use strict";
+const SUPABASE_URL="https://qzgggufijcqkgrzfgdhu.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_YNmVOYeBMy5ixjcAmG3Lvw_M6aVgiAM";
+let db=null, supabaseLoadStarted=false;
+const $=id=>document.getElementById(id);
+function ensureSupabase(){
+ if(db || supabaseLoadStarted || SUPABASE_PUBLISHABLE_KEY.startsWith("PASTE_")) return;
+ supabaseLoadStarted=true;
+ const script=document.createElement("script");
+ script.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+ script.async=true;
+ script.onload=()=>{try{if(window.supabase){db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);loadRanking()}}catch(e){console.warn("Supabase init:",e)}};
+ script.onerror=()=>{$("rankStatus").textContent="온라인 랭킹 연결을 불러오지 못했어."};
+ document.head.appendChild(script);
+}
+const game=$("game"),ctx=game.getContext("2d"),preview=$("preview"),pctx=preview.getContext("2d");
+const CELL=30,COLS=20,ROWS=16;
+const palette=[["Mint","#8bd8c7"],["Pink","#f29abd"],["Lavender","#b8a5e8"],["Sky","#82c9ed"],["Butter","#f1d47d"],["Silver","#aeb8c8"],["Olive","#a9b77c"],["Coral","#f28c78"]];
+const patterns=["Plain","Dot","Stripe","Flower","Star"];
+let chosenColor=0,chosenPattern="Plain",snake=[],food={x:10,y:8},dir={x:1,y:0},nextDir={x:1,y:0},score=0,lives=3,timer=null,running=false,paused=false,player="GUEST",heartEyes=0;
+function roundRect(c,x,y,w,h,r){
+ c.beginPath();
+ const rr=Math.max(0,Math.min(r,w/2,h/2));
+ c.moveTo(x+rr,y);c.lineTo(x+w-rr,y);c.quadraticCurveTo(x+w,y,x+w,y+rr);
+ c.lineTo(x+w,y+h-rr);c.quadraticCurveTo(x+w,y+h,x+w-rr,y+h);
+ c.lineTo(x+rr,y+h);c.quadraticCurveTo(x,y+h,x,y+h-rr);
+ c.lineTo(x,y+rr);c.quadraticCurveTo(x,y,x+rr,y);c.closePath();
+}
+function heartPath(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.35);c.bezierCurveTo(x-s*1.15,y-s*.35,x-s*.75,y-s*1.05,x,y-s*.48);c.bezierCurveTo(x+s*.75,y-s*1.05,x+s*1.15,y-s*.35,x,y+s*.35)}
+function pixelRect(c,x,y,w,h,step=4){
+ c.beginPath();c.moveTo(x+step,y);c.lineTo(x+w-step,y);c.lineTo(x+w-step,y+step);c.lineTo(x+w,y+step);c.lineTo(x+w,y+h-step);c.lineTo(x+w-step,y+h-step);c.lineTo(x+w-step,y+h);c.lineTo(x+step,y+h);c.lineTo(x+step,y+h-step);c.lineTo(x,y+h-step);c.lineTo(x,y+step);c.lineTo(x+step,y+step);c.closePath();
+}
+function drawSegment(c,x,y,w,h,color,pattern,head=false,angle=0,faceHeart=false){
+ c.save();c.translate(x,y);if(head)c.rotate(angle);
+ const bw=head?w:w+2,bh=head?h:h,step=Math.max(2,Math.round(Math.min(bw,bh)*.10));
+ // Chunky, connected pixel-art body plates with a dark plum outline.
+ pixelRect(c,-bw/2-2,-bh/2-2,bw+4,bh+4,step+1);c.fillStyle="#4c3048";c.fill();
+ pixelRect(c,-bw/2,-bh/2,bw,bh,step);c.fillStyle=color;c.fill();
+ // Soft top shine, deliberately blocky rather than glossy/round.
+ c.fillStyle="#fff4f8a8";c.fillRect(-bw/2+step+3,-bh/2+5,Math.max(5,bw*.55),4);
+ c.fillStyle="#ffffff66";c.fillRect(bw/2-step-10,-bh/2+5,5,4);
+ if(!head){
+  c.save();pixelRect(c,-bw/2+2,-bh/2+2,bw-4,bh-4,step-1);c.clip();
+  if(pattern==="Dot"){
+   c.fillStyle="#f7a9c7";for(const [dx,dy,r] of [[-.24,-.15,3.4],[.22,.18,3.7],[.02,.02,2.3]]){c.beginPath();c.arc(dx*bw,dy*bh,r,0,Math.PI*2);c.fill()}
+  }
+  if(pattern==="Stripe"){
+   c.save();c.rotate(-.62);c.fillStyle="#fff1fb";for(let a=-bw*1.5;a<bw*1.5;a+=13)c.fillRect(a,-bh*1.6,6,bh*3.2);c.restore();
+  }
+  if(pattern==="Flower"){
+   const fx=0,fy=0;c.fillStyle="#fff8e8";for(let k=0;k<5;k++){let a=k*Math.PI*2/5;c.beginPath();c.ellipse(fx+Math.cos(a)*5,fy+Math.sin(a)*5,3,5,a,0,Math.PI*2);c.fill()}c.fillStyle="#f4c96e";c.fillRect(-2,-2,4,4);
+  }
+  if(pattern==="Star"){
+   c.fillStyle="#fff0b8";c.font=`bold ${Math.max(12,bh*.48)}px Arial`;c.textAlign="center";c.textBaseline="middle";c.fillText("★",0,1);
+  }
+  c.restore();
+  // Tiny pixel notches between the plates make the chain feel continuous.
+  c.fillStyle="#4c3048";c.fillRect(-bw/2+step,-bh/2-2,4,3);c.fillRect(bw/2-step-4,bh/2-1,4,3);
+ }else{
+  // Face details: big vertical eyes, blush and a tiny smile.
+  if(pattern==="Stripe"||faceHeart){
+   for(const ex of [-bw*.19,bw*.19]){c.save();c.translate(ex,-2);c.scale(.8,.8);heartPath(c,0,0,8);c.fillStyle="#f45b83";c.fill();c.strokeStyle="#b83f69";c.lineWidth=1.4;c.stroke();c.restore()}
+  }else if(pattern==="Star"){
+   for(const ex of [-bw*.19,bw*.19]){c.fillStyle="#fff";c.fillRect(ex-5,-7,10,11);c.fillStyle="#49354c";c.fillRect(ex-2,-5,5,7);c.fillStyle="#fff";c.fillRect(ex-2,-5,2,2)}
+  }else{
+   c.fillStyle="#49354c";c.fillRect(-bw*.2-2,-7,5,13);c.fillRect(bw*.2-2,-7,5,13);
+   c.fillStyle="#fff";c.fillRect(-bw*.2-1,-6,2,3);c.fillRect(bw*.2-1,-6,2,3);
+  }
+  c.fillStyle="#f59bb8";c.fillRect(-bw*.32,7,7,4);c.fillRect(bw*.25,7,7,4);
+  c.strokeStyle="#9b5878";c.lineWidth=1.5;c.beginPath();c.moveTo(-3,10);c.lineTo(0,12);c.lineTo(3,10);c.stroke();
+ }
+ c.restore();
+}
+function drawPreview(){
+ const w=preview.width,h=preview.height;pctx.clearRect(0,0,w,h);
+ const color=palette[chosenColor][1];
+ // Side-on pixel-art snake: oversized expressive head and a row of chunky linked plates.
+ const y=105,headW=55,headH=53,bodyW=37,bodyH=43;
+ for(let i=0;i<6;i++)drawSegment(pctx,76+i*36,y,bodyW,bodyH,color,chosenPattern,false,0,false);
+ drawSegment(pctx,45,y,headW,headH,color,chosenPattern,true,0,false);
+ // Small excitement marks echo the reference sprite sheet.
+ pctx.fillStyle="#f17eaa";pctx.fillRect(19,54,4,12);pctx.fillRect(27,48,4,9);pctx.fillRect(35,45,4,7);
+ $("previewCaption").textContent=palette[chosenColor][0].toUpperCase()+" · "+chosenPattern.toUpperCase();
+}
+function buildChoices(){
+ const chooseColor=e=>{
+  const b=e.target.closest("button[data-color]");if(!b)return;
+  chosenColor=Number(b.dataset.color);
+  $("colors").querySelectorAll(".swatch").forEach(x=>x.classList.toggle("active",x===b));
+  drawPreview();if(snake.length)drawGame();
+ };
+ $("colors").addEventListener("click",chooseColor);
+ const choosePattern=e=>{
+  const b=e.target.closest("button[data-pattern]");if(!b)return;
+  chosenPattern=b.dataset.pattern;
+  $("patterns").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));
+  drawPreview();if(snake.length)drawGame();
+ };
+ $("patterns").addEventListener("click",choosePattern);
+}
+function drawBoard(){ctx.clearRect(0,0,600,480);const g=ctx.createLinearGradient(0,0,600,480);g.addColorStop(0,"#fbfeff");g.addColorStop(1,"#edf8ff");ctx.fillStyle=g;ctx.fillRect(0,0,600,480);ctx.strokeStyle="#dcecf4";ctx.lineWidth=1;for(let x=0;x<=600;x+=CELL){ctx.beginPath();ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,480);ctx.stroke()}for(let y=0;y<=480;y+=CELL){ctx.beginPath();ctx.moveTo(0,y+.5);ctx.lineTo(600,y+.5);ctx.stroke()}}
+function drawFood(){const x=food.x*CELL+15,y=food.y*CELL+15;ctx.save();ctx.fillStyle="#f17eaa";ctx.shadowColor="#f17eaa";ctx.shadowBlur=8;heartPath(ctx,x,y,13);ctx.fill();ctx.restore()}
+function drawGame(){drawBoard();drawFood();snake.forEach((s,i)=>drawSegment(ctx,s.x*CELL+15,s.y*CELL+15,i===0?39:31,i===0?36:28,palette[chosenColor][1],chosenPattern,i===0,Math.atan2(dir.y,dir.x),i===0&&heartEyes>0))}
+function newFood(){let p;do{if(Math.random()<.05)p={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*ROWS)};else p={x:Math.floor(3+Math.random()*(COLS-6)),y:Math.floor(2+Math.random()*(ROWS-4))}}while(snake.some(s=>s.x===p.x&&s.y===p.y));return p}
+function updateStats(){$("score").textContent=score;$("life").textContent=("♥ ").repeat(lives).trim()||"♡";$("playerLabel").textContent=player}
+function reset(){snake=[{x:9,y:8},{x:8,y:8},{x:7,y:8},{x:6,y:8}];dir={x:1,y:0};nextDir={x:1,y:0};score=0;lives=3;heartEyes=0;paused=false;running=true;food=newFood();updateStats();$("gameOver").classList.add("hidden");if(timer)clearInterval(timer);timer=setInterval(tick,145);drawGame()}
+function tick(){if(!running||paused)return;dir=nextDir;const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.x>=COLS||h.y<0||h.y>=ROWS||snake.some((s,i)=>i>0&&s.x===h.x&&s.y===h.y)){lives--;updateStats();if(lives<=0){finish();return}snake=[{x:9,y:8},{x:8,y:8},{x:7,y:8},{x:6,y:8}];dir={x:1,y:0};nextDir={x:1,y:0};drawGame();return}snake.unshift(h);if(h.x===food.x&&h.y===food.y){score+=10;heartEyes=8;food=newFood()}else snake.pop();if(heartEyes>0)heartEyes--;updateStats();drawGame()}
+function finish(){running=false;if(timer)clearInterval(timer);$("finalScore").textContent=player+" · SCORE "+score;$("gameOver").classList.remove("hidden");saveScore()}
+async function saveScore(){if(!db){$("saveStatus").textContent="Publishable Key 설정 후 온라인 점수가 저장돼.";return}try{const {error}=await db.from("snake_scores").insert({nickname:player,score});if(error)throw error;$("saveStatus").textContent="온라인 랭킹에 등록됐어! ♡";loadRanking()}catch(e){$("saveStatus").textContent="점수 저장 실패: "+e.message}}
+async function loadRanking(){if(!db){$("ranking").innerHTML="<li>온라인 연결 설정 대기 중</li>";$("rankStatus").textContent="Publishable Key를 index.html에 입력하면 온라인 랭킹을 사용할 수 있어.";return}try{const {data,error}=await db.from("snake_scores").select("nickname,score,created_at").order("score",{ascending:false}).order("created_at",{ascending:true}).limit(10);if(error)throw error;$("ranking").innerHTML=data.length?data.map((r,i)=>`<li><span><b class="rank-num">${i+1}.</b>${escapeHtml(r.nickname)}</span><b>${r.score}</b></li>`).join(""):"<li>첫 기록을 남겨봐! ♡</li>";$("rankStatus").textContent="ONLINE · TOP 10"}catch(e){$("rankStatus").textContent="랭킹 오류: "+e.message}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function start(){const name=$("nickname").value.trim();if(name.length<2||name.length>12){$("nickname").focus();alert("닉네임은 2~12자로 입력해줘!");return}player=name;updateStats();$("welcome").classList.add("hidden");reset()}
+function turn(k){const m={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},v=m[k];if(v&&!(v[0]===-dir.x&&v[1]===-dir.y))nextDir={x:v[0],y:v[1]}}
+document.addEventListener("keydown",e=>{const k=e.key.toLowerCase(),m={arrowup:"up",w:"up",arrowdown:"down",s:"down",arrowleft:"left",a:"left",arrowright:"right",d:"right"};if(m[k]){e.preventDefault();turn(m[k])}if(k===" "){e.preventDefault();if(running){paused=!paused;$("pauseBtn").textContent=paused?"RESUME ▶":"PAUSE Ⅱ"}}});
+document.querySelectorAll("[data-dir]").forEach(b=>b.addEventListener("pointerdown",e=>{e.preventDefault();turn(b.dataset.dir)}));
+$("enterBtn").addEventListener("click",start);
+$("customizeBtn").addEventListener("click",()=>{$("welcome").classList.remove("hidden");drawPreview()});
+$("againBtn").addEventListener("click",()=>{$("gameOver").classList.add("hidden");$("welcome").classList.remove("hidden");drawPreview()});
+$("pauseBtn").addEventListener("click",()=>{if(running){paused=!paused;$("pauseBtn").textContent=paused?"RESUME ▶":"PAUSE Ⅱ"}});
+$("refreshBtn").addEventListener("click",loadRanking);
+buildChoices();
+try{drawPreview()}catch(e){console.error("Preview render failed:",e);$("previewCaption").textContent="미리보기를 불러오지 못했어."}
+drawBoard();
+loadRanking();
+ensureSupabase();
+</script>
+</body>
+</html>
